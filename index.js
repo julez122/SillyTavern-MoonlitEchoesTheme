@@ -108,9 +108,6 @@ export function initExtensionUI() {
             loadMovingUIState,
         });
 
-        // Adds a button to the extensions dropdown menu
-        addExtensionMenuButton();
-
         // Initialize slash commands (only when enabled)
         initializeSlashCommands();
 
