@@ -330,12 +330,9 @@ textarea {
   transition: all 0.5s ease;
 }
 .select_chat_block[highlight] {
-  border: 1px solid var(--customThemeColor);
-  background-color: transparent;
   transition: all 0.5s ease;
 
   &:hover {
-    border: 1px solid var(--customThemeColor);
     transition: all 0.5s ease;
   }
 }

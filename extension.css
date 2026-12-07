@@ -235,14 +235,7 @@ body.waifuMode.moonlit-connection-profiles-visible #extensionTopBar {
 
 .select_chat_block {
   margin: 5px 0;
-  padding: 10px 15px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--SmartThemeBodyColor) 5%, transparent);
-
-  &:hover {
-    background: color-mix(in srgb, var(--SmartThemeBodyColor) 25%, transparent);
   }
-}
 
 #extensionConnectionProfiles {
   width: calc(var(--sheldWidth) - 20px) !important;
