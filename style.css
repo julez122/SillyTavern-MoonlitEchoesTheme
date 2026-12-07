@@ -3342,7 +3342,7 @@ span.select2.select2-container {
     }
 
     &.selected {
-      border: 1.25px solid var(--customThemeColor) !important;
+      border: 1.25px solid var(--SmartThemeBodyColor) !important;
       background-color: transparent !important;
     }
 
