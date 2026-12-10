@@ -251,7 +251,6 @@ export const themeCustomSettings = [
             .mes_button {
                 transition: all 0.5s ease !important;
             }
-            .drawer-icon.openIcon,
             #rightSendForm>div:hover,
             #leftSendForm>div:hover,
             .options-content a:hover,
