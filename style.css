@@ -130,12 +130,12 @@ input[type="checkbox"] {
 
 /* Hyperlinks 超連結 */
 a {
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   transition: all 0.5s ease;
   font-weight: bold;
 
   &:hover {
-    color: var(--customThemeColor2);
+    color: var(--customThemeColor2, rgba(255, 0, 132, 1));
     filter: none;
   }
 }
@@ -144,7 +144,7 @@ a {
 ::selection {
   background-color: color-mix(
     in srgb,
-    var(--customThemeColor) 50%,
+    var(--customThemeColor, rgba(176, 0, 85, 0.51)) 50%,
     transparent 50%
   );
   color: #fff;
@@ -166,11 +166,11 @@ hr {
 /* H1 Title 一級標題 */
 h1 {
   font-size: calc(var(--mainFontSize) + 0.6rem);
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   margin-bottom: 20px;
   padding: 10px 0;
-  border-top: 3px solid var(--customThemeColor);
-  border-bottom: 3px solid var(--customThemeColor);
+  border-top: 3px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
+  border-bottom: 3px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
   line-height: 32px;
   letter-spacing: 1px;
 }
@@ -238,7 +238,7 @@ ul:has(li) {
 }
 ol ::marker,
 ol ol ::marker {
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
 }
 li {
   padding-left: 5px;
@@ -249,7 +249,7 @@ li {
 code {
   line-height: normal;
   background: var(--SmartThemeBlurTintColor);
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
 }
 #sheld code {
   border: 0px;
@@ -257,7 +257,7 @@ code {
   letter-spacing: 0.8px;
   line-height: normal;
   background: var(--SmartThemeBlurTintColor);
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   font-size: 85%;
   padding: 0.2em 0.4em;
   margin: 0 3px;
@@ -312,16 +312,16 @@ select,
 
 /* Text Cursor 文字輸入框光標 */
 textarea {
-  caret-color: var(--customThemeColor);
-  text-decoration-color: var(--customThemeColor);
+  caret-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
+  text-decoration-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   padding: 10px;
 
   ::-webkit-input-method-composition {
-    text-decoration-color: var(--customThemeColor);
+    text-decoration-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   }
 
   .composing {
-    text-decoration-color: var(--customThemeColor);
+    text-decoration-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   }
 }
 
@@ -351,7 +351,7 @@ input[type="checkbox"] {
   transition: all 0.3s ease;
 
   &:checked {
-    background-color: var(--customThemeColor);
+    background-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   }
 }
 input[type="checkbox"] {
@@ -364,7 +364,7 @@ input[type="checkbox"] {
   transition: all 0.3s ease;
 
   &:checked {
-    background-color: var(--customThemeColor) !important;
+    background-color: var(--customThemeColor, rgba(176, 0, 85, 0.51)) !important;
   }
   &::before {
     color: var(--SmartThemeCheckboxTickColor);
@@ -389,16 +389,16 @@ input[type="range"] {
   margin-top: 4px;
   padding: 0;
   width: 100%;
-  background: var(--customThemeColor) !important;
+  background: var(--customThemeColor, rgba(176, 0, 85, 0.51)) !important;
   cursor: pointer;
   outline: none;
   filter: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: inset 0 0 2px var(--customThemeColor);
+  box-shadow: inset 0 0 2px var(--customThemeColor, rgba(176, 0, 85, 0.51));
 
   &::-webkit-slider-thumb {
-    border: 2px solid var(--customThemeColor);
+    border: 2px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
     box-shadow:
       0 0 0 3px var(--customThemeColor-25),
       0 2px 2px var(--customThemeColor-25) !important;
@@ -511,7 +511,18 @@ input[type="range"] {
   }
 
   /* Remove the empty footer when every native and custom control is hidden. */
-  dialog.popup > .popup-body > .popup-controls:not(:has(> :not([hidden], .displayNone, [style*="display: none"], [style*="display:none"]))) {
+  dialog.popup
+    > .popup-body
+    > .popup-controls:not(
+      :has(
+        > :not(
+          [hidden],
+          .displayNone,
+          [style*="display: none"],
+          [style*="display:none"]
+        )
+      )
+    ) {
     display: none;
   }
 }
@@ -542,13 +553,13 @@ input[type="range"] {
   border-radius: 10px;
   font-weight: 500;
   transition: all 0.5s ease;
-  background: var(--customBgColor2);
+  background: var(--customBgColor2, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--SmartThemeBorderColor);
   letter-spacing: 0.6px;
 
   &:hover {
     filter: none !important;
-    background: var(--customBgColor1);
+    background: var(--customBgColor1, rgba(255, 255, 255, 0.1)) !important;
   }
 }
 
@@ -712,7 +723,7 @@ input[type="range"] {
   min-width: fit-content;
   color: #fff;
   letter-spacing: 0.8px;
-  background-color: var(--customBgColor1);
+  background-color: var(--customBgColor1, rgba(255, 255, 255, 0.1));
   border: 1px solid
     color-mix(in srgb, var(--SmartThemeBodyColor) 25%, transparent) !important;
   padding: 5px 20px;
@@ -722,7 +733,7 @@ input[type="range"] {
   &:hover {
     background-color: color-mix(
       in srgb,
-      var(--customThemeColor) 50%,
+      var(--customThemeColor, rgba(176, 0, 85, 0.51)) 50%,
       transparent
     ) !important;
     border: 1px solid
@@ -785,7 +796,7 @@ input[type="range"] {
   overflow-y: auto !important;
 }
 ::-webkit-scrollbar-thumb:vertical {
-  background-color: var(--customScrollbarColor, rgba(255, 255, 255, 0.5));
+  background-color: var(--customScrollbarColor, rgba(255, 255, 255, 0.26));
   background-clip: content-box;
   border: 2px solid transparent;
   min-height: 40px;
@@ -799,7 +810,7 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
   border-top: 20px solid transparent;
 }
 ::-webkit-scrollbar-thumb:horizontal {
-  background-color: var(--customScrollbarColor, rgba(255, 255, 255, 0.5));
+  background-color: var(--customScrollbarColor, rgba(255, 255, 255, 0.26));
   background-clip: content-box;
   border: 2px solid transparent;
   min-width: 40px;
@@ -835,7 +846,7 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
 /* Top Bar 上方導航條 */
 #top-bar {
   height: var(--topBarBlockSize);
-  background-color: var(--customTopBarColor) !important;
+  background-color: var(--customTopBarColor, rgba(23, 23, 23, 0.7)) !important;
   width: auto;
   border-radius: 0px !important;
   box-shadow: 0 1px 15px 0 var(--SmartThemeShadowColor);
@@ -984,7 +995,7 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--sheldBackgroundColor);
+    background: var(--sheldBackgroundColor, rgba(0, 0, 0, 0.3)) !important;
     backdrop-filter: blur(calc(var(--sheldBlurStrength) * 1px));
     z-index: -1 !important;
 
@@ -1233,7 +1244,7 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
 
       &:hover {
         opacity: 0.8;
-        color: var(--customThemeColor);
+        color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
       }
     }
     .swipeRightBlock {
@@ -1271,23 +1282,23 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
 
   /* Hyperlinks 超連結 */
   a {
-    color: var(--customThemeColor);
+    color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
     transition: all 0.8s ease;
     font-weight: bold;
     padding-bottom: 1.5px;
-    border-bottom: 1px solid var(--customThemeColor);
+    border-bottom: 1px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
 
     &:hover {
-      color: var(--customThemeColor2);
+      color: var(--customThemeColor2, rgba(255, 0, 132, 1));
       padding-bottom: 1.5px;
-      border-bottom: 1px solid var(--customThemeColor2);
+      border-bottom: 1px solid var(--customThemeColor2, rgba(255, 0, 132, 1));
       filter: none;
     }
   }
 
   /* Blockquote 引用文字 */
   blockquote {
-    border-left: 3px solid var(--customThemeColor);
+    border-left: 3px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
     margin: 15px 0;
     padding-left: 15px;
     background-color: unset;
@@ -1305,9 +1316,9 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
     border-radius: 10px !important;
     padding: 20px !important;
     border: 1.25px solid
-      color-mix(in srgb, var(--customThemeColor) 80%, transparent) !important;
+      color-mix(in srgb, var(--customThemeColor, rgba(176, 0, 85, 0.51)) 80%, transparent) !important;
     box-shadow: 0 0 5px
-      color-mix(in srgb, var(--customThemeColor) 50%, transparent);
+      color-mix(in srgb, var(--customThemeColor, rgba(176, 0, 85, 0.51)) 50%, transparent);
   }
 }
 
@@ -1501,7 +1512,7 @@ body.bubblechat {
 
 body.documentstyle {
   #sheld::before {
-    background: var(--customTopBarColor);
+    background: var(--customTopBarColor, rgba(23, 23, 23, 0.7));
     backdrop-filter: blur(calc(var(--sheldBlurStrength) * 1px));
     opacity: 0.7;
     z-index: -1;
@@ -1867,7 +1878,7 @@ body.whisperstyle #chat {
       background-color: var(--SmartThemeUserMesBlurTintColor) !important;
 
       &::after {
-        border-right: 3.5px solid var(--customThemeColor);
+        border-right: 3.5px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
       }
     }
     /* Whisper: Character Message 低語：角色訊息 */
@@ -1937,7 +1948,7 @@ body.whisperstyle #chat {
     min-height: 45px;
   }
   .mesIDDisplay {
-    background: var(--customBgColor1);
+    background: var(--customBgColor1, rgba(255, 255, 255, 0.1));
     padding: 0 8px;
     border-radius: 8px;
     opacity: 0.8;
@@ -2028,7 +2039,7 @@ body.hushstyle #chat {
       background-color: var(--SmartThemeUserMesBlurTintColor) !important;
 
       &::after {
-        border-right: 3.5px solid var(--customThemeColor);
+        border-right: 3.5px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
       }
     }
     /* Soft: Character Message 輕聲：角色訊息 */
@@ -2097,7 +2108,7 @@ body.hushstyle #chat {
     min-height: 45px;
   }
   .mesIDDisplay {
-    background: var(--customBgColor1);
+    background: var(--customBgColor1, rgba(255, 255, 255, 0.1));
     padding: 0 8px;
     border-radius: 8px;
     opacity: 0.8;
@@ -2564,13 +2575,13 @@ body.ripplestyle {
   }
 
   &:focus-within {
-    border: 1.25px solid var(--customThemeColor) !important;
+    border: 1.25px solid var(--customThemeColor, rgba(176, 0, 85, 0.51)) !important;
     opacity: 1;
 
     #send_but {
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
       text-shadow: 0 0 5px
-        color-mix(in srgb, var(--customThemeColor) 80%, transparent);
+        color-mix(in srgb, var(--customThemeColor, rgba(176, 0, 85, 0.51)) 80%, transparent);
       opacity: 1;
       transition: all 0.5s ease !important;
     }
@@ -2613,7 +2624,7 @@ body.ripplestyle {
     var(--SmartThemeBodyColor) 20%,
     transparent
   ) !important;
-  --progSuccessColor: var(--customThemeColor);
+  --progSuccessColor: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   --progErrorColor: rgb(189, 54, 47);
   --progAbortedColor: color-mix(
     in srgb,
@@ -2782,7 +2793,7 @@ body.waifuMode {
   width: 100%;
   top: -15px;
   text-align: center;
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   font-style: italic;
   letter-spacing: 0.8px;
 }
@@ -2855,7 +2866,7 @@ body.waifuMode {
 
   .completion_prompt_manager_popup_entry_form_footer {
     #completion_prompt_manager_popup_entry_form_reset {
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
     }
   }
 }
@@ -2955,7 +2966,7 @@ body.waifuMode {
     padding: 5px 10px;
     border-radius: 10px !important;
     font-weight: 500;
-    background: var(--customBgColor1);
+    background: var(--customBgColor1, rgba(255, 255, 255, 0.1));
     transition: all 0.5s ease;
     border: 0px solid var(--SmartThemeBodyColor);
     min-height: 44px;
@@ -3013,7 +3024,7 @@ body.waifuMode {
   border-radius: 10px;
   padding: 5px;
   margin: 10px 0;
-  background: var(--customBgColor2);
+  background: var(--customBgColor2, rgba(255, 255, 255, 0.05));
   transition: all 0.5s ease;
 
   &:hover {
@@ -3021,7 +3032,7 @@ body.waifuMode {
   }
 
   &:active {
-    background: var(--customBgColor1);
+    background: var(--customBgColor1, rgba(255, 255, 255, 0.1));
   }
 }
 
@@ -3051,7 +3062,7 @@ body.waifuMode {
 
     &:hover {
       background-color: transparent;
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
     }
   }
 }
@@ -3073,13 +3084,13 @@ span.select2.select2-container {
   .select2-selection__choice__remove {
     color: var(--SmartThemeBodyColor);
     min-height: 20px;
-    background-color: var(--customThemeColor);
+    background-color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
     white-space: break-spaces;
     word-break: break-all;
     transition: all 0.5s ease;
 
     &:hover {
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
       background-color: var(--SmartThemeBlurTintColor);
     }
   }
@@ -3137,14 +3148,14 @@ span.select2.select2-container {
 /* Expand & Collapse Options 展開＆收合選項 */
 .userSettingsInnerExpandable {
   border: 1px solid transparent;
-  background: var(--customBgColor1);
+  background: var(--customBgColor1, rgba(255, 255, 255, 0.1));
   padding: 5px 10px !important;
   margin-top: 8px;
   transition: all 0.5s ease;
   letter-spacing: 0.6px;
 
   &:hover {
-    background: var(--customBgColor2);
+    background: var(--customBgColor2, rgba(255, 255, 255, 0.05));
     border: 1px solid var(--SmartThemeBorderColor);
     filter: brightness(1.2) !important;
   }
@@ -3199,7 +3210,7 @@ span.select2.select2-container {
   }
 
   &.locked {
-    outline: 1.25px solid var(--customThemeColor);
+    outline: 1.25px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
   }
 }
 
@@ -3228,7 +3239,7 @@ span.select2.select2-container {
   > div:not(.extension_container) {
     transition: all 0.5s ease;
     &:hover {
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
       filter: none;
     }
   }
@@ -3261,24 +3272,58 @@ span.select2.select2-container {
 #extensions_settings,
 #extensions_settings2 {
   .inline-drawer-toggle.inline-drawer-header {
-    padding: 5px 10px !important;
-    border-radius: 10px;
-    font-weight: 500;
-    background: var(--customBgColor2) !important;
-    border: 1px solid transparent;
+    font-size: 13.5px;
+    padding: 8px 10px !important;
+    border-radius: 7px;
+    font-weight: 300;
+    background: var(--customBgColor2, rgba(255, 255, 255, 0.05)) !important;
     transition: all 0.5s ease;
     letter-spacing: 0.6px;
+    border-top: 1.5px solid #2e2e2e;
+    border-left: 1.5px solid #3e3e3e;
+    border-right: 1.5px solid var(--grey5020a, rgba(125, 125, 125, 0.2));
+    border-bottom: 1.5px solid #5e5c5c;
+    box-shadow: 1px 1px 0px #323232 inset;
 
     &:hover {
-      background: var(--customBgColor1) !important;
-      border: 1px solid var(--SmartThemeBorderColor);
+      background: var(--customBgColor1, rgba(255, 255, 255, 0.1)) !important;
       filter: brightness(1.2) !important;
+      font-weight: 400 !important;
     }
   }
   .note-link-span {
-    color: var(--customThemeColor);
+    color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
     box-shadow: 0 0 0px black;
   }
+}
+
+#extensions_settings .inline-drawer-icon,
+#extensions_settings2 .inline-drawer-icon {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+#extensions_settings .inline-drawer-icon:hover,
+#extensions_settings2 .inline-drawer-icon:hover {
+  opacity: 1;
+}
+
+#extensions_settings
+  .inline-drawer-toggle.inline-drawer-header:has(
+    .inline-drawer-icon.fa-circle-chevron-up
+  ),
+#extensions_settings2
+  .inline-drawer-toggle.inline-drawer-header:has(
+    .inline-drawer-icon.fa-circle-chevron-up
+  ) {
+  --extension-drawer-open-bg: rgba(255, 255, 255, 0.08);
+  filter: brightness(1.15);
+  background-color: var(
+    --extension-drawer-open-bg,
+    rgba(255, 255, 255, 0.08)
+  ) !important;
+  font-weight: 400;
+  opacity: 1;
 }
 
 #extensionSideBar {
@@ -3318,7 +3363,7 @@ span.select2.select2-container {
 
 /* 使用者角色名稱 */
 #persona_controls .persona_name {
-  color: var(--customThemeColor);
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   opacity: 1 !important;
 }
 
@@ -3333,11 +3378,11 @@ span.select2.select2-container {
     border-radius: 12px;
     cursor: pointer;
     width: 100%;
-    background-color: var(--customBgColor2) !important;
+    background-color: var(--customBgColor2, rgba(255, 255, 255, 0.05)) !important;
     transition: all 0.5s ease;
 
     &:hover {
-      background-color: var(--customBgColor1) !important;
+      background-color: var(--customBgColor1, rgba(255, 255, 255, 0.1)) !important;
       filter: brightness(1.1) !important;
     }
 
@@ -3348,7 +3393,7 @@ span.select2.select2-container {
 
     &.default_persona {
       .avatar {
-        outline: 0 solid var(--customThemeColor);
+        outline: 0 solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
       }
     }
   }
@@ -3356,7 +3401,7 @@ span.select2.select2-container {
 
 .avatar-container.default_persona {
   .set_default_persona {
-    color: var(--customThemeColor);
+    color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
   }
 }
 
@@ -3430,13 +3475,12 @@ body.big-avatars #HotSwapWrapper .hotswap.avatars_inline {
 #rm_button_selected_ch {
   opacity: 1;
   margin-bottom: 8px;
-  padding-left: 10px !important;
+  padding-left: 5px !important;
   border-radius: 0px !important;
   letter-spacing: 0.8px;
   display: flex;
   align-items: center;
   border: 0;
-  border-left: 3.5px solid var(--customThemeColor);
 
   h2 {
     font-size: calc(var(--mainFontSize) * 1.1);
@@ -3730,29 +3774,29 @@ body:not(.big-avatars) #persona_avatar_block .avatar img {
 /* --- Favorite Name Effects 最愛角色名稱特效 --- */
 
 .fav_on {
-  color: var(--customThemeColor) !important;
+  color: var(--customThemeColor, rgba(176, 0, 85, 0.51)) !important;
 }
 .character_select.is_fav,
 .group_select.is_fav,
 .group_member.is_fav {
   .avatar {
-    border: 1px solid var(--customThemeColor);
-    filter: drop-shadow(0 0 1px var(--customThemeColor));
+    border: 1px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
+    filter: drop-shadow(0 0 1px var(--customThemeColor, rgba(176, 0, 85, 0.51)));
     outline: none !important;
   }
   .ch_name {
-    color: var(--customThemeColor);
+    color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
 
     &::before {
       content: var(--favoriteSymbol);
-      color: var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
       margin-right: 5px;
     }
   }
 }
 
 .avatar.is_fav {
-  filter: drop-shadow(0px 0px 2px var(--customThemeColor));
+  filter: drop-shadow(0px 0px 2px var(--customThemeColor, rgba(176, 0, 85, 0.51)));
   outline: none !important;
 }
 
@@ -3815,8 +3859,8 @@ body:not(.big-avatars) #persona_avatar_block .avatar img {
     cursor: pointer;
 
     &:hover {
-      color: var(--customThemeColor);
-      border: 1px solid var(--customThemeColor);
+      color: var(--customThemeColor, rgba(176, 0, 85, 0.51));
+      border: 1px solid var(--customThemeColor, rgba(176, 0, 85, 0.51));
     }
   }
 
